@@ -5,10 +5,10 @@ Users who need a simple electricity demand forecast.
 
 ## Daten
 
-- Quelle: https://www.smard.de/app/chart_data/410/DE
-- Lizenz oder Nutzungsbedingungen: <zum Beispiel CC BY 4.0>
-- Zeitraum: <von bis, fest eingetragen in EINSTELLUNGEN>
-- Umfang: <Zeilen, Stunden oder Issues>
+- Quelle: https://www.smard.de/
+- Lizenz oder Nutzungsbedingungen: MIT
+- Zeitraum: 2025-01-01 - 2025-12-31
+- Umfang: Stunden
 - Prüfsumme: <die ersten 8 Zeichen von sha256 aus models/modell.json>
 
 ## Voraussetzungen
