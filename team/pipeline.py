@@ -39,7 +39,7 @@ KLEINER_IST_BESSER = True
 VERGLEICH = "naiv_mape"  # die einfache Prognose, die der challenger schlagen muss
 MINDESTENS_BESSER = 0.01  # der challenger muss um mindestens 1 % besser sein als der champion, siehe FREIGABE.md
 DEFAULT_DATA_PATH=f"data/{MODELL}.parquet"
-DATASTORE=""
+datastore=""
 
 # Alle Einstellungen an einer Stelle. Fester Zeitraum statt „die letzten 104 Wochen“.
 EINSTELLUNGEN = {
@@ -121,8 +121,8 @@ def laden():
         "stunden": len(df),
         "sha256": pruefsumme(df),
     }
-    df.to_parquet(DATASTORE)
-    return pd.read_parquet(DATASTORE), datenstand
+    df.to_parquet(datastore)
+    return pd.read_parquet(datastore), datenstand
 
 
 def vorbereiten(daten):
@@ -197,7 +197,11 @@ def main():
     parser.add_argument("--datastore", action="store_true", default=DEFAULT_DATA_PATH, help="Data Storage Location")
     # AUFGABE Tag 9: hier die Optionen --holen und --stufe {vorbereiten,trainieren} ergänzen (vorlage/ANLEITUNG.md)
     args = parser.parse_args()
-    DATASTORE=args.datastore
+    global datastore
+    if not args.datastore:
+        datastore=DEFAULT_DATA_PATH
+    else:
+        datastore=args.datastore
     # AUFGABE Tag 9: hier je nach --holen bzw. --stufe holen(), stufe_vorbereiten() oder stufe_trainieren() aufrufen und return
     if args.freigabe:
         freigabe()
