@@ -14,7 +14,14 @@ RUN git config --system user.name "MLOps-Kurs" \
  && git config --system --add safe.directory "*"
 
 # Pakete installieren (als root)
-COPY requirements.txt /tmp/requirements.txt
+COPY <<"EOT" /tmp/requirements.txt
+pandas==2.3.3
+pyarrow==22.0.0
+scikit-learn==1.7.2
+matplotlib==3.10.7
+requests==2.34.2
+dvc==3.67.1
+EOT
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # JupyterLab läuft als normaler Benutzer, nicht als root
