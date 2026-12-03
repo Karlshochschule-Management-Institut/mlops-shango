@@ -3,21 +3,20 @@
 # Wartung: statt daten/roh.parquet steht hier daten/CMAPSSData.zip
 stages:
   vorbereiten:
-    cmd: python pipeline.py --stufe vorbereiten
+    cmd: python pipeline.py --laden
     deps:
-      - daten/roh.parquet
       - pipeline.py
     outs:
-      - daten/teile.pkl
+      - daten/strombedarf-last.parquet
   trainieren:
-    cmd: python pipeline.py --stufe trainieren
+    cmd: python pipeline.py
     deps:
-      - daten/teile.pkl
+      - daten/strombedarf-last.parquet
       - pipeline.py
     params:
       - trainieren
     outs:
-      - models/dvc-modell.pkl
+      - models/strombedarf-last.pkl
     metrics:
       - metriken.json:
           cache: false
