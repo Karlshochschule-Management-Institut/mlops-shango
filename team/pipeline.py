@@ -118,6 +118,7 @@ def laden():
         "stunden": len(df),
         "sha256": pruefsumme(df),
     }
+    df.to_parquet("daten/taxi-daten.parquet")
     return df, datenstand
 
 
