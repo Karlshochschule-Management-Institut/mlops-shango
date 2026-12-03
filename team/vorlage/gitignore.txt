@@ -1,5 +1,0 @@
-# AUFGABE Tag 9 (Gruppenarbeit 13:00): nach team/ kopieren, 13:30 in der Shell im Container: mv gitignore.txt .gitignore
-models/
-notebooks/daten/
-__pycache__/
-.ipynb_checkpoints/
