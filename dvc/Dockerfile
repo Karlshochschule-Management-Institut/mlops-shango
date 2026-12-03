@@ -21,9 +21,10 @@ scikit-learn==1.7.2
 matplotlib==3.10.7
 requests==2.34.2
 dvc==3.67.1
+mlflow-skinny==3.18.0
 EOT
-RUN pip install --no-cache-dir -r /tmp/requirements.txt
-
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install -r /tmp/requirements.txt
 # JupyterLab läuft als normaler Benutzer, nicht als root
 RUN useradd --create-home kurs
 USER kurs
