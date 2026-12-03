@@ -1,0 +1,22 @@
+# MLflow für den Kurs. Starten mit: docker compose up -d
+# Oberfläche im Browser: http://localhost:5050
+name: kurs-mlflow
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artefakte
+      --allowed-hosts localhost:*,127.0.0.1:*,host.docker.internal:*
+    ports:
+      - "5050:5000"
+    volumes:
+      - mlflow-daten:/mlflow
+    environment:
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    restart: unless-stopped
+
+volumes:
+  mlflow-daten:

@@ -1,0 +1,5 @@
+# Laufzeit für das Training im Container
+pandas==2.3.3
+pyarrow==22.0.0
+scikit-learn==1.7.2
+mlflow-skinny==3.18.0

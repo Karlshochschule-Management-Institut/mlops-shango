@@ -1,0 +1,7 @@
+# Git läuft auf Windows (autocrlf) und im Linux-Container. Einheitlich LF, sonst meldet
+# Git im Container alle Dateien als geändert und DVC sieht andere Prüfsummen für den Code.
+* text=auto eol=lf
+*.parquet binary
+*.pkl binary
+*.png binary
+*.zip binary

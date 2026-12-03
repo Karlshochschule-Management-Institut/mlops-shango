@@ -1,5 +1,11 @@
-__pycache__
-.DS_Store
-models/
-lab04/team/notebooks
+# Umgebung
+.venv/
+__pycache__/
 .ipynb_checkpoints/
+.DS_Store
+
+# Geheimnisse gehören nie ins Repo
+.env
+
+# Daten und Modelle versioniert DVC, nicht Git.
+# dvc add und dvc repro tragen ihre Dateien selbst in die .gitignore des jeweiligen Ordners ein.

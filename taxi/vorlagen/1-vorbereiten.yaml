@@ -1,0 +1,12 @@
+# AUFGABE Mitmachen 2 (Tag 9): Im Ordner taxi eine neue Datei dvc.yaml anlegen, diesen Inhalt
+# komplett hineinkopieren, speichern, dann im Container: dvc repro
+# Erwartet: Vorbereitet: 51062 von 56551 Fahrten
+stages:
+  vorbereiten:
+    cmd: python -m fahrtdauer.stufe_vorbereiten
+    deps:
+      - daten/roh/fahrten.parquet
+      - fahrtdauer/daten.py
+      - fahrtdauer/stufe_vorbereiten.py
+    outs:
+      - daten/vorbereitet/fahrten.parquet
