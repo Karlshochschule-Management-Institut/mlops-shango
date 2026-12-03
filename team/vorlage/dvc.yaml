@@ -1,0 +1,23 @@
+# AUFGABE Tag 9 (Gruppenarbeit 13:00): nach team/ kopieren. 13:50: an euer Projekt anpassen (Pfad der Rohdaten), dann dvc repro
+# Vorlage für die DVC-Pipeline Ihres Teams. Nach lab4/team kopieren.
+# Wartung: statt daten/roh.parquet steht hier daten/CMAPSSData.zip
+stages:
+  vorbereiten:
+    cmd: python pipeline.py --stufe vorbereiten
+    deps:
+      - daten/roh.parquet
+      - pipeline.py
+    outs:
+      - daten/teile.pkl
+  trainieren:
+    cmd: python pipeline.py --stufe trainieren
+    deps:
+      - daten/teile.pkl
+      - pipeline.py
+    params:
+      - trainieren
+    outs:
+      - models/dvc-modell.pkl
+    metrics:
+      - metriken.json:
+          cache: false
