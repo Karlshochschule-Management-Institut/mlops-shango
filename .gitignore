@@ -8,3 +8,6 @@ notebooks/daten/
 .venv/
 .coverage
 .dvc/config
+*secret
+*.secret
+*secret*
