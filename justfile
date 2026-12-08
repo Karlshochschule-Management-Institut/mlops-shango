@@ -3,15 +3,27 @@
 # Voraussetzung / requires: just, uv; für Container docker oder podman (CONTAINER=podman just …)
 
 set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
+set dotenv-load
 
-ruff := "ruff@0.17.6"
-container := env("CONTAINER", "docker")
-autor := env("AUTOR", "unbekannt")
-mlflow_uri := "http://host.docker.internal:5050"
+ruff := "${RUFF}"
+container := "${CONTAINER}"
+autor := "${AUTHOR}"
+author_email := "${AUTHOR_EMAIL}"
+mlflow_uri := "${MLFLOW_TRACKING_URI}"
 
 # Befehle anzeigen / list recipes
 default:
     @just --list
+
+# setup the environment
+bootstrap:
+    git config user.name "{{autor}}"
+    git config user.email "{{author_email}}"
+    UV_VENV_CLEAR=1 uv venv
+    uv sync
+    direnv reload
+    uv run pre-commit install
+    uv run pre-commit run --all-files
 
 # .venv mit Python 3.14, Projekt- und Testpakete / create .venv with project and test packages
 setup:
@@ -43,20 +55,17 @@ mlflow-stop:
     {{container}} compose -f mlflow/compose.yaml stop
 
 # Werkzeug-Image für taxi bauen / build the taxi tool image
-taxi-build tag="taxi-dvc:1":
-    {{container}} build -f taxi/Dockerfile-dvc -t {{tag}} taxi
+dvc-build:
+    {{container}} build -f taxi/Dockerfile-dvc -t dvc-shell:${DVC_VERSION} taxi
 
 # Shell im Container, Repo unter /work, Arbeitsordner taxi / shell in the container for taxi
-taxi-shell tag="taxi-dvc:1":
-    {{container}} run -it --rm --add-host=host.docker.internal:host-gateway -e MLFLOW_TRACKING_URI={{mlflow_uri}} --mount "type=bind,src=.,target=/work" -w /work/taxi {{tag}}
-
-# Team-Image bauen / build the team image
-team-build tag="team-dev:0.3":
-    {{container}} build -t {{tag}} team
-
-# Shell im Team-Image, Arbeitsordner team / shell in the team image
-team-shell tag="team-dev:0.3":
-    {{container}} run -it --rm --add-host=host.docker.internal:host-gateway -e MLFLOW_TRACKING_URI={{mlflow_uri}} -e AUTOR={{autor}} --mount "type=bind,src=.,target=/work" -w /work/team {{tag}} bash
+dvc-shell:
+    {{container}} run -e MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI} \
+       -e DVC_STORAGE_ENDPOINT_URL=${DVC_STORAGE_ENDPOINT_URL} \
+       -it \
+       --mount "type=bind,src=${WORKSPACE_ROOT}/,target=/work" \
+       -w "/work/${PWD##*/}" \
+       dvc-shell:${DVC_VERSION}
 
 # Prüf-Image bauen (tools/Dockerfile) / build the check image
 tools-build:
