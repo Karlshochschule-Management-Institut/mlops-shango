@@ -24,4 +24,5 @@ jobs:
           gh release download --pattern "modell.*" --dir produktion
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: python -m fahrtdauer.vorhersage --modell produktion/modell.pkl
+      - working-directory: taxi/
+        run: python -m fahrtdauer.vorhersage --modell produktion/modell.pkl
