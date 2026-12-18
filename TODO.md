@@ -28,6 +28,35 @@
   - [ ] team coverage is 50 % because `team/pipeline-duplicate.py` has no
         tests: merge it into `team/pipeline.py` (commit "duplicate pipelines,
         merge later") or exclude it in `ci/coveragerc` until then
+- [ ] findings from the diagrams in `docs/` (2026-12-18, commit `02ee165`;
+      details in `docs/workflows.md` and `docs/python-module.md`, section
+      *Beobachtungen*; not confirmed by a run unless marked)
+  - [ ] `ci/test.sh team` fails: coverage 76 % < 80 %, because
+        `team/freigabe_ci.py` and `team/starten.py` have no tests (0 %).
+        Confirmed by a local run in the check image; `tests (team)` is red on
+        GitHub for `02ee165`. Add tests or extend `omit` in `ci/coveragerc`
+  - [ ] `ci/lib.sh` still has `PROJEKTE=(taxi team)`: `just test` and
+        `just check` fail with "taxi/tests gibt es nicht" (confirmed locally).
+        `ci/build.sh` still offers `taxi` (and `all` builds it),
+        `ci/train.sh`, `ci/gate.sh`, `ci/release.sh` work in `taxi/`;
+        `ci/check.sh` maps them to `training.yml`/`freigabe.yml`, which do not
+        call them. Remove them here or reconnect them
+  - [ ] `checks.yaml` runs on `push` to every branch and on `pull_request`: a
+        branch with an open pull request is checked twice
+  - [ ] two different "champions": MLflow aliases in `pipeline.freigabe()` and
+        the GitHub release with Latest in `freigabe_ci.pruefen()`; decide which
+        one counts, or document both in `team/FREIGABE.md`
+  - [ ] `freigabe_ci.py` reads only the `trainieren` section of `params.yaml`;
+        `daten_von`, `daten_bis`, `staedte`, `test_wochen`, `seed` come from
+        the defaults in `pipeline.EINSTELLUNGEN`
+  - [ ] uv 0.11.3 in `tools/Dockerfile`, 0.13.9 in `dvc/Dockerfile` and
+        `training.yml`, default version in `checks.yaml`: align
+  - [ ] `team/team_pipeline.yaml` is older than `team/team_pipeline.py` (no
+        component `vorhersagen`): compile again
+  - [ ] loading SMARD and Bright Sky is copied three times
+        (`pipeline.laden`, `team_pipeline.daten_laden`, `airflow/team_dag.py`)
+  - [ ] `README.md` (projects table, quick start `just taxi-shell`,
+        `just train-build`, layout) and `AGENTS.md` still describe `taxi/`
 - [ ] enable GitHub Actions on the fork `llm-error-contact/mlops-shango`
       (Actions tab), so pushed branches get CI before a pull request
 - [ ] `dvc/*.sh`, `taxi/dvc-shell.sh`, `team/dvc-shell.sh`, `tools/dvc-shell.sh`
