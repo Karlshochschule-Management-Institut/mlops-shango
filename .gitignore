@@ -33,3 +33,6 @@ notebooks/daten/
 # Modelle aus ci/train.sh und ci/gate.sh (just train, just gate): gehören in Releases, nicht in Git
 taxi/kandidat/
 taxi/champion/
+
+# entsteht lokal durch tools/set_language.sh (Link auf DE/ oder EN/)
+team/GRUPPENAUFGABE.md

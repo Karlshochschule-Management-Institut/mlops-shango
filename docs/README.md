@@ -6,13 +6,13 @@ Abhängigkeiten von mlops-shango. Sie sind in
 direkt als Bild zeigt und den man im Pull Request wie Code ändert. In VS Code
 zeigt die Erweiterung *Markdown Preview Mermaid Support* sie in der Vorschau.
 
-| Datei                                      | Inhalt                                                         |
-| ------------------------------------------ | -------------------------------------------------------------- |
-| [`workflows.md`](workflows.md)             | `checks.yaml`, `training.yml`, `freigabe.yml`, je ein Bild     |
-| [`zusammenspiel.md`](zusammenspiel.md)     | Gesamtbild der Workflows, Ablauf bis zum champion, Rollback    |
-| [`python-module.md`](python-module.md)     | Wer importiert wen, `pipeline.py`, DVC, Kubeflow, Airflow      |
-| [`abhaengigkeiten.md`](abhaengigkeiten.md) | Pakete, Images, Actions, Dienste, Netzquellen                  |
-| [`PIPELINE.md`](PIPELINE.md)               | vom Team: Schritte von `pipeline.py` als Tabelle, für Kubeflow |
+| Datei                                               | Inhalt                                                         |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| [`workflows.md`](workflows.md)                      | `checks.yaml`, `training.yml`, `freigabe.yml`, je ein Bild     |
+| [`zusammenspiel.md`](zusammenspiel.md)              | Gesamtbild der Workflows, Ablauf bis zum champion, Rollback    |
+| [`python-module.md`](python-module.md)              | Wer importiert wen, `pipeline.py`, DVC, Kubeflow, Airflow      |
+| [`abhaengigkeiten.md`](abhaengigkeiten.md)          | Pakete, Images, Actions, Dienste, Netzquellen                  |
+| [`team/docs/PIPELINE.md`](../team/docs/PIPELINE.md) | vom Team: Schritte von `pipeline.py` als Tabelle, für Kubeflow |
 
 Weitere Dokumentation: Architektur und Entscheidungen des Team-Projekts stehen
 in [`../team/docs/`](../team/docs/) (`architektur.md`, `adr-*.md`). Die Logos
