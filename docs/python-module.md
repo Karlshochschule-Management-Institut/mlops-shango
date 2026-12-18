@@ -4,7 +4,7 @@ Welche `.py`-Dateien es gibt, wer wen einbindet und welche Daten dabei fließen.
 Nicht eingezeichnet sind die Standardbibliothek und die Pakete, die stehen in
 [`abhaengigkeiten.md`](abhaengigkeiten.md). Eine Schritt-für-Schritt-Tabelle
 des Teams zu `pipeline.py` (Eingang, Ausgang, Dauer) steht in
-[`PIPELINE.md`](PIPELINE.md).
+[`team/docs/PIPELINE.md`](../team/docs/PIPELINE.md).
 
 | Datei                           | Aufgabe                                                        |
 | ------------------------------- | -------------------------------------------------------------- |

@@ -136,10 +136,6 @@ die Punkte stehen auch in [`../TODO.md`](../TODO.md).
 6. **Zwei uv-Versionen.** `tools/Dockerfile` installiert uv 0.11.3,
    `dvc/Dockerfile` und `training.yml` nutzen 0.13.9, `checks.yaml` die
    Standardversion von `setup-uv`.
-7. **README beschreibt noch `taxi/`.** Die Tabelle *Zwei Projekte*, der
-   Schnellstart (`just taxi-shell`, `just train-build`) und *Aufbau* nennen
-   `taxi/`; das justfile hat diese Rezepte nicht mehr und den Ordner gibt es
-   nicht. Auch `AGENTS.md` spricht von zwei Projekten und listet eins.
 
 Weitere Punkte zu den Python-Dateien stehen in
 [`python-module.md`](python-module.md#beobachtungen).
