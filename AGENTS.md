@@ -7,12 +7,14 @@ anything.
 ## What this repo is
 
 The working repository of team Shango in the KHMI course T2 *KI-Infrastruktur
-& MLOps*. It holds two projects side by side:
+& MLOps*. It holds one project:
 
 - `team/` – the group project Strombedarf (hourly grid load in Germany,
   `pipeline.py`).
 
-Both share one Git repository; DVC runs per project (`dvc init --subdir`).
+DVC runs in the project folder (`dvc init --subdir`). The individual project
+`taxi/` of earlier days was removed; leftovers in `ci/` are listed in
+`TODO.md`.
 Course dates, fees, certificates and exam rules are KHMI's; point people there.
 
 ## Layout
@@ -31,12 +33,17 @@ ci/<stage>.sh           one script per CI stage (format, markdown, lint, parity,
                         Actions and `just <stage>`; ci/lib.sh shared helpers
 ci/check.sh             runs one stage or `all` (`just check`); stage table
 .github/workflows/      GitHub Actions -> ci/<stage>.sh
+docs/                   repo-wide docs: diagrams (Mermaid, German) of workflows, interactions,
+                        Python files, dependencies; docs of the team project go to team/docs/
 tools/md_zeilen.py      Markdown: wraps text to 80, checks max. 120, aligns tables
 tools/Dockerfile        check image shango-tools (Python, Git, uv, just); usage in tools/README.md
 mlflow/, minio/         local services (docker compose)
 dvc/                    tool image and helper scripts for DVC shells
 notebooks/              start notebooks from the course
-team/                   group project; GRUPPENAUFGABE-*.md, docs/, vorlage/, tests/
+airflow/                Airflow DAG of the team project
+team/                   group project; DE/ and EN/ (GRUPPENAUFGABE.md), docs/
+                        (team docs: Steckbrief, ADRs, architecture, PIPELINE.md),
+                        vorlage/, tests/
 ```
 
 **Do not add folders named after a day or lab** (no `lab10/`, no
@@ -67,7 +74,9 @@ Commit identity: `llm.error.contact <llm@error.contact>`; agents add their own
 - **Day-part files** list the steps, link to the `AUFGABE` places and are at
   the same time the submission checklist (`- [ ]`); there are no separate
   submission templates:
-  - `team/GRUPPENAUFGABE-DE.md` / `-EN.md` – midday, group task
+  - `team/DE/GRUPPENAUFGABE.md` / `team/EN/GRUPPENAUFGABE.md` – midday, group
+    task. `team/GRUPPENAUFGABE.md` is a local, git-ignored link made by
+    `tools/set_language.sh`
 - **`TASKS-DE.md` / `TASKS-EN.md`** at the root: all tasks of the day in three
   sections (Selbstlernaufgabe, Gruppenaufgabe, Mitmachtutorium) with links to
   the code.
@@ -81,9 +90,9 @@ Commit identity: `llm.error.contact <llm@error.contact>`; agents add their own
 
 - Code, comments, identifiers, output messages and `# AUFGABE` markers:
   **German only**.
-- DE/EN pairs (`name-DE.md` + `name-EN.md`, same content): `TASKS-*` and the
-  three day-part files. English texts quote German code names verbatim and use
-  a decimal point; German texts use a decimal comma.
+- DE/EN pairs (same content): `TASKS-DE.md`/`TASKS-EN.md` and the day-part
+  files in `DE/` and `EN/` folders. English texts quote German code names
+  verbatim and use a decimal point; German texts use a decimal comma.
 - Everything else stays in the language the team wrote it in.
   `bash ci/parity.sh` checks the pairs (`-DE.md`/`-EN.md` and `DE/`/`EN/`).
 
@@ -111,6 +120,9 @@ Commit identity: `llm.error.contact <llm@error.contact>`; agents add their own
   a note to the existing entry. Cite only what a trustworthy source confirms
   (publisher, DOI, arXiv, proceedings, official docs): authors, year, title,
   venue, no invented links.
+- Diagrams live in `docs/` as Mermaid code blocks. When a workflow, a `ci/`
+  script, a Python module or a dependency changes, update the matching diagram
+  in the same pull request (`docs/README.md` lists them).
 - `TODO.md`: remove items that are done; add repo work you notice that is not
   a course task.
 

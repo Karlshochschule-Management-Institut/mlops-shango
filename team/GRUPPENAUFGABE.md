@@ -1,1 +1,0 @@
-/Users/prk0ghy/sources/mlops-shango/team/DE/GRUPPENAUFGABE.md

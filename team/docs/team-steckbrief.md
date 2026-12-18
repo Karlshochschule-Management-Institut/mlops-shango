@@ -2,13 +2,18 @@
 
 **Teamname:**
 
+Team Shango
+
+https://en.wikipedia.org/wiki/Shango
+
+
 ## Mitglieder
 
-| Name | Stärken | Python (1-5) | Git (1-5) | Docker (1-5) | Cloud (1-5) |
-| ---- | ------- | ------------ | --------- | ------------ | ----------- |
-|      |         |              |           |              |             |
-|      |         |              |           |              |             |
-|      |         |              |           |              |             |
+| Name               | Stärken                  | Python (1-5) | Git (1-5) | Docker (1-5) | Cloud (1-5) |
+| ------------------ | ------------------------ | ------------ | --------- | ------------ | ----------- |
+| Achabarek (ACH)    | Machine Learning EDA     | 4            | 4         | 3            | 2           |
+| dejpa1905git (JPA) | DevOps / Data            | 2            | 4         | 4            | 2           |
+| dm-error (DME)     | Infrastructure/Ops/Cloud | 2            | 4         | 4            | 3           |
 
 ## Rollen (wechseln jede Woche)
 
@@ -18,11 +23,23 @@
 | Dokumentation | Hält README, Architekturbild und ADRs aktuell      |     |
 | Reviewer      | Prüft jeden Pull Request vor dem Merge             |     |
 
+
+| Rolle         | Week 01 | Week 02 | Week 03 | Week 04 | Week 05 | Week 08 |
+| ------------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Tech Lead     | DME     | ACH     | JPA     | DME     | ACH     | JPA     |
+| Dokumentation | ACH     | JPA     | DME     | ACH     | JPA     | DME     |
+| Reviewer      | JPA     | DME     | ACH     | JPA     | DME     | ACH     |
+
+
+
 ## Zusammenarbeit
 
-- Kommunikationskanal:
-- Feste Abstimmung (wann, wie lange):
+- Kommunikationskanal: MS Teams Channel (Group 1) / Meetings
+- Feste Abstimmung (wann, wie lange): 2 x per week Wednesday, Friday
 - Repository (Link):
+  https://github.com/Karlshochschule-Management-Institut/mlops-shango.git
+- Repository (SSH):
+  git@github.com:Karlshochschule-Management-Institut/mlops-shango.git
 
 ## Use Case
 

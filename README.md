@@ -36,16 +36,16 @@ Die Aufgaben der Tage 9 bis 13 liegen in diesem Repository. Was heute dran
 ist, steht in [`TASKS-DE.md`](TASKS-DE.md) ([English](TASKS-EN.md)).
 Weiterführende Literatur zu jedem Tag: [`PAPERS.md`](PAPERS.md).
 
-## Zwei Projekte, ein Repository
+## Das Projekt
 
-| Ordner  | Projekt                                                         | Wer         |
-| ------- | --------------------------------------------------------------- | ----------- |
-| `taxi/` | Wie lange dauert eine Taxifahrt in New York? Paket `fahrtdauer` | jede Person |
-| `team/` | Strombedarf in Deutschland, Stunde für Stunde (`pipeline.py`)   | das Team    |
+| Ordner  | Projekt                                                       | Wer      |
+| ------- | ------------------------------------------------------------- | -------- |
+| `team/` | Strombedarf in Deutschland, Stunde für Stunde (`pipeline.py`) | das Team |
 
-Das Taxi-Modell (Random Forest auf den Fahrten von Januar 2024) erreicht
-einen RMSE von 5,07 Minuten. Beide Projekte laufen mit DVC (`dvc init
---subdir`), MLflow und einer Model Registry.
+Das Projekt läuft mit DVC (`dvc init --subdir`), MLflow und einer Model
+Registry. Beschreibung, Daten und Ablauf: [`team/README.md`](team/README.md),
+Team-Dokumente (Steckbrief, ADRs, Architektur, Pipeline) in
+[`team/docs/`](team/docs/).
 
 ## Schnellstart
 
@@ -56,10 +56,7 @@ und Docker oder Podman (`CONTAINER=podman just …`).
 just setup        # .venv mit Python 3.14, Projekt- und Testpakete
 just check        # alle Prüfungen wie in der CI
 just mlflow-up    # MLflow auf http://localhost:5050
-just dvc-build    # das eine Werkzeug-Image (dvc/Dockerfile)
-just taxi-shell   # Shell im Image, Arbeitsordner taxi/
-just team-shell   # dasselbe für team/
-just train-build  # schlankes Trainings-Image der Taxi-Pipeline
+just tools-build  # Prüf-Image shango-tools (tools/Dockerfile)
 ```
 
 Ohne etwas lokal zu installieren, läuft alles im Prüf-Image, siehe
@@ -68,21 +65,45 @@ Ohne etwas lokal zu installieren, läuft alles im Prüf-Image, siehe
 ## Aufbau
 
 ```
-taxi/            Einzelprojekt: fahrtdauer/, tests/, DE/ und EN/ mit den Tagesaufgaben
-team/            Gruppenprojekt: pipeline.py, docs/, vorlage/, tests/
+team/            Gruppenprojekt: pipeline.py, DE/ und EN/ mit der Gruppenaufgabe,
+                 docs/ (Steckbrief, ADRs, Architektur, PIPELINE.md), vorlage/, tests/
+airflow/         Airflow-DAG des Team-Projekts
 dvc/             das eine Image für DVC und das Team (Dockerfile)
 infra/           Terraform für den Speicher (MinIO)
 mlflow/, minio/  lokale Dienste (docker compose)
 notebooks/       Startnotebooks aus dem Kurs
 ci/, .github/    Prüfungen, gemeinsam für GitHub Actions und lokal
+docs/            Diagramme: Workflows, Python-Dateien, Abhängigkeiten
 tools/           Prüf-Image, Markdown-Werkzeug
 ```
+
+## Diagramme
+
+Wie die Workflows zusammenspielen, in Kurzform (Mermaid, GitHub zeichnet es):
+
+```mermaid
+flowchart LR
+  PR["Pull Request"] --> CHK["checks.yaml"] --> MAIN["main"]
+  MAIN --> TRN["training.yml<br/>trainieren, pruefen"]
+  TRN --> FRG["freigabe.yml<br/>Mensch gibt frei"]
+  FRG --> REL[("Release Latest<br/>champion")]
+  REL -->|"Vergleich"| TRN
+```
+
+Alle Diagramme liegen in [`docs/`](docs/README.md):
+
+| Datei                                                | Inhalt                                        |
+| ---------------------------------------------------- | --------------------------------------------- |
+| [`docs/workflows.md`](docs/workflows.md)             | jeder Workflow als Diagramm, Beobachtungen    |
+| [`docs/zusammenspiel.md`](docs/zusammenspiel.md)     | Gesamtbild, Ablauf bis zum champion, Rollback |
+| [`docs/python-module.md`](docs/python-module.md)     | Python-Dateien, DVC, Kubeflow, Airflow        |
+| [`docs/abhaengigkeiten.md`](docs/abhaengigkeiten.md) | Pakete, Images, Actions, Dienste              |
 
 ## So arbeiten wir
 
 - **Aufgaben stehen im Code** als `# AUFGABE Ax.y`, dort wo geändert wird. Die
-  Dateien der Tagesteile (`taxi/DE/`, `team/DE/`, englisch in `EN/`) sind
-  zugleich die Abgabe-Checklisten.
+  Dateien der Tagesteile (`team/DE/`, englisch in `team/EN/`) sind zugleich
+  die Abgabe-Checklisten.
 - **Pull Requests, lineare Historie**: Änderungen kommen über Pull Requests
   nach `main`, gemergt wird mit *Rebase and merge*.
 - **Code einmal auf Deutsch, Texte zweisprachig**: Variablen, Kommentare und
@@ -135,12 +156,12 @@ Prüfungsleistungen wenden Sie sich an das KHMI.
 
 **mlops-shango** is team Shango's working repository for the KHMI course *T2
 AI Infrastructure & MLOps* (taught in German, every text also in English).
-It holds two projects side by side: `taxi/` (trip-duration model, one per
-participant) and `team/` (hourly power demand in Germany, one per team), with
+It holds the group project `team/` (hourly power demand in Germany), with
 DVC, MLflow, Terraform, containers built from `uv.lock`, and CI on GitHub
 Actions. Tasks of the current day: [`TASKS-EN.md`](TASKS-EN.md). Quick start:
-`just setup`, then `just check`. Dates, fees, certificates and exam rules are
-KHMI's, not this repository's.
+`just setup`, then `just check`. Diagrams of the workflows, the Python files
+and the dependencies (Mermaid, German labels) are in [`docs/`](docs/README.md).
+Dates, fees, certificates and exam rules are KHMI's, not this repository's.
 
 AI use is labelled with [0rwx](https://0rwx.com/): this repository is at level
 **WRITE** (AI has read and write access, humans review). Every AI-written file
